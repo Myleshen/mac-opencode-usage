@@ -102,11 +102,17 @@ struct MenuBarLabel: View {
 
     var body: some View {
         let segments = self.segments
-        HStack(spacing: 4) {
-            // Same needle-gauge motif as the app icon; custom shapes do not
-            // render inside a MenuBarExtra label.
-            Image(systemName: segments.risk ? "exclamationmark.triangle.fill" : "gauge.with.needle")
-            Text(segments.text)
+        if segments.risk {
+            // A text glyph, not an SF Symbol: its box matches the capitals,
+            // where the symbol's 24 pt box sits one point high.
+            Text("\u{26A0}\u{FE0E} " + segments.text)
+        } else {
+            HStack(spacing: 4) {
+                // Same needle-gauge motif as the app icon; custom shapes do not
+                // render inside a MenuBarExtra label.
+                Image(systemName: "gauge.with.needle")
+                Text(segments.text)
+            }
         }
     }
 
